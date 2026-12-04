@@ -14,7 +14,7 @@ from time import sleep
 from math import sqrt #quadratwurzel
 
 
-print("Imported Libarys")
+print("Imported Libaries")
 
 # Definitions
 
@@ -119,24 +119,23 @@ def move_mm(axis, distance_mm):
 
 # Calculate Steps
 
-steps = round(abs(distance_mm) * STEPS_PER_MM
+    steps = round(abs(distance_mm) * STEPS_PER_MM)
 
 # Settign the direction
 
-if distance_mm >=0:
-    direction.on()
+    if distance_mm >= 0:
+        direction.on()
     else:
         direction.off()
 
 #Enable Motor driver after that
 
-enable.on()
+    enable.on()
 sleep(0.01)
 
 
 
 # Finnaly calculate movement speed with acceleration parameters and EXECUTE
-
 for i in range(steps):
     
     #Distance from Start to End
@@ -150,11 +149,26 @@ for i in range(steps):
     braking_velocity = sqrt(2* ACCELERATION_SPEED * remaining_mm)
 
     velocity = min(
-        MOVEMENT_SPEED
-        acceleration_velocity
+        MOVEMENT_SPEED,
+        acceleration_velocity,
         braking_velocity
     )
 
 
 
 
+#Cleanup the Pins so the program can use it if not closed correctly 
+def cleanup():
+    print("Cleaning up...")
+
+    #Closing all rpi pins
+    #Motor 1
+    step1.close()
+    dir1.close()
+    enable1.close()
+   #  Motor 2
+    step2.close()
+    dir2.close()
+    enable2.close()
+    #Print sucess
+    print("GPIO Cleanup Complete")
