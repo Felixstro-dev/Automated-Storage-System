@@ -1,0 +1,5 @@
+
+# For interacting with RPI/BPI
+gpiozero
+#For Complex math 
+numpy

@@ -96,7 +96,7 @@ enable2 = DigitalOutputDevice(ENABLE2_PIN, active_high=False)
 # Setup Movement functions 
 
 
-def move_mm(axis, distance_mm):
+def move_mm(axis, distance_mm, stop_condition=None):
     # Motor selector
 
     if axis == "X":
@@ -128,31 +128,41 @@ def move_mm(axis, distance_mm):
     else:
         direction.off()
 
-#Enable Motor driver after that
+    enable.on() #enable driver
+    sleep(0.01)
 
-    enable.on()
-sleep(0.01)
+    for i in range(steps):
 
 
 
-# Finnaly calculate movement speed with acceleration parameters and EXECUTE
-for i in range(steps):
-    
-    #Distance from Start to End
+        if stop_condition is not None and stop_condition():
+            print("Movement stopped due to stop condition")#stop condition for endstops addet
+            break
 
-    position_mm = (i + 0.5) / STEPS_PER_MM #NOW
-    remaining_mm = (steps -i -0.5) /STEPS_PER_MM #Remainig
 
-    # Calculate how much speed is allowed (set before in define on the top)
 
-    acceleration_velocity = sqrt(2* ACCELERATION_SPEED * position_mm)
-    braking_velocity = sqrt(2* ACCELERATION_SPEED * remaining_mm)
+        position_mm = (i + 0.5) / STEPS_PER_MM #calculate where the motor is
+        remaining_mm = (steps - i - 0.5) / STEPS_PER_MM # calculate how much is left
 
-    velocity = min(
-        MOVEMENT_SPEED,
-        acceleration_velocity,
-        braking_velocity
-    )
+        acceleration_velocity = sqrt(2 * ACCELERATION_SPEED * position_mm) 
+        braking_velocity = sqrt(2 * ACCELERATION_SPEED * remaining_mm)
+
+        velocity = min(
+            MOVEMENT_SPEED,
+            acceleration_velocity,
+            braking_velocity
+        )
+
+
+        step_interval = 1 / (velocity * STEPS_PER_MM) #calciuatete time between steps
+
+
+
+        step.on() #drier on
+        sleep(0.00001)
+        step.off()
+
+        sleep(max(0, step_interval - 0.00001))
 
 
 
