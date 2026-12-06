@@ -1,0 +1,13 @@
+/*Load Dm Sans font from /public/fonts/dm-sans-v12-latin-regular.woff2*/
+@font-face {
+  font-family: 'Dm Sans';
+  src: url("/fonts/dm-sans.woff2") format('woff2');
+  font-weight: 100 900;
+}
+
+
+/*apply globally */
+
+body {
+  font-family: 'Dm Sans', sans-serif;
+}

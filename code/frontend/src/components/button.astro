@@ -1,0 +1,95 @@
+
+---
+interface Props {
+  text?: string;
+  color?: string;
+  href?: string;
+  disabled?: boolean;
+
+  
+}
+
+
+
+
+const {
+  text = "Weiter",
+  color = "#58CC02",
+  href,
+  disabled = false
+} = Astro.props;
+---
+
+
+
+{href ? (
+  <a
+    href={href}
+    class="button"
+    style={`--button-color: ${color}`}
+  >
+    {text}
+  </a>
+) : (
+  <button
+    class="button"
+    style={`--button-color: ${color}`}
+    disabled={disabled}
+  >
+    {text}
+  </button>
+)}
+
+
+
+
+
+<style>
+  /* Basic styling */
+  .button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    padding: 14px 24px;
+
+    background: var(--button-color);
+    color: white;
+
+    border: none;
+    border-bottom: 4px solid rgba(0, 0, 0, 0.2);
+    border-radius: 14px;
+
+    font-size: 16px;
+    font-weight: 800;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+
+
+
+  /* Hover */
+  .button:hover {
+    filter: brightness(1.08);
+  }
+
+
+
+
+  /* pressed */
+  .button:active {
+    transform: translateY(3px);
+    border-bottom-width: 1px;
+  }
+
+
+
+
+  /* Disabled  */
+  .button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+</style>
+

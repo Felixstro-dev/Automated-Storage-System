@@ -7,8 +7,6 @@
 # The Program uses linux timings that CAN be inconsistent (next time make real step impulses)
 
 # Import
-
-
 from gpiozero import DigitalOutputDevice #for rpi pins
 from time import sleep 
 from math import sqrt #quadratwurzel
@@ -16,7 +14,7 @@ from math import sqrt #quadratwurzel
 
 print("Imported Libaries")
 
-# Definitions
+# Configurations
 
 #Stepper
 
